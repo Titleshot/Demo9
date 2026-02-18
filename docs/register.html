@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Create Account — Easy Play</title>
+    <link rel="stylesheet" href="css/vault.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/auth-pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(30, 58, 95, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 58, 95, 0.15) 1px, transparent 1px);
+            background-size: clamp(30px, 8vw, 50px) clamp(30px, 8vw, 50px);
+            pointer-events: none;
+        }
+        .glow-orb {
+            position: fixed;
+            width: clamp(200px, 50vw, 600px);
+            height: clamp(200px, 50vw, 600px);
+            border-radius: 50%;
+            filter: blur(clamp(60px, 15vw, 120px));
+            opacity: 0.12;
+            pointer-events: none;
+        }
+        .glow-orb:nth-child(1) { background: #e8c547; top: -15%; left: -15%; }
+        .glow-orb:nth-child(2) { background: #2c5282; bottom: -15%; right: -15%; }
+        .glow-orb:nth-child(3) { background: #1e3a5f; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    </style>
+</head>
+<body class="home-page auth-page">
+    <header class="auth-header">
+        <div class="auth-inner">
+            <a href="index.html" class="auth-logo">EASY PLAY</a>
+            <button type="button" class="nav-toggle auth-nav-toggle" id="authNavToggle" aria-label="Open menu" aria-expanded="false">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <nav class="nav-dropdown auth-nav-dropdown" id="authNavDropdown" aria-hidden="true">
+                <a href="player-login.html"><i class="fa-solid fa-ticket"></i> Player Login</a>
+                <a href="register.html" class="btn-register"><i class="fa-solid fa-user-plus"></i> Create Account</a>
+                <a href="index.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+                <a href="index.html"><i class="fa-solid fa-file-lines"></i> Terms & Conditions</a>
+            </nav>
+        </div>
+    </header>
+    <div class="stars-bg" aria-hidden="true">
+        <span class="star" style="left:5%;top:12%;animation-delay:0s;"></span>
+        <span class="star" style="left:18%;top:8%;animation-delay:0.8s;"></span>
+        <span class="star" style="left:32%;top:25%;animation-delay:1.6s;"></span>
+        <span class="star" style="left:45%;top:5%;animation-delay:2.4s;"></span>
+        <span class="star" style="left:58%;top:18%;animation-delay:3.2s;"></span>
+        <span class="star" style="left:72%;top:30%;animation-delay:0.4s;"></span>
+        <span class="star" style="left:88%;top:15%;animation-delay:1.2s;"></span>
+        <span class="star" style="left:12%;top:45%;animation-delay:2s;"></span>
+        <span class="star" style="left:25%;top:55%;animation-delay:2.8s;"></span>
+        <span class="star" style="left:40%;top:70%;animation-delay:0.6s;"></span>
+    </div>
+    <div class="bg-grid"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+
+    <div class="auth-container">
+        <div class="auth-card register-card">
+            <a href="index.html" class="auth-back"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+            <h1 class="auth-logo-text">Create Account</h1>
+            <p class="auth-tagline">Let's get started</p>
+
+            <form action="player-dashboard.html" method="get">
+                <div class="auth-form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="e.g. hithere" required autofocus>
+                </div>
+                <div class="auth-form-group">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" placeholder="e.g. John Doe" required>
+                </div>
+                <div class="auth-form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="e.g. you@example.com" required>
+                    <p class="form-hint">Email provided during sign-up will be used for processing payouts. Changes or alternative emails will not be accepted.</p>
+                </div>
+                <div class="auth-form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="8+ chars, number, upper, lower, special" required minlength="8">
+                    <div class="pw-rules">
+                        <button type="button" class="pw-rules-toggle" id="pwRulesToggle" aria-expanded="false" aria-controls="pwRulesList">
+                            <i class="fa-solid fa-chevron-down"></i> Password requirements
+                        </button>
+                        <div class="pw-rules-list" id="pwRulesList" hidden>
+                            <ul>
+                                <li id="rule-length" class="unmet"><span class="rule-icon"><i class="fa-regular fa-circle"></i></span>8+ characters</li>
+                                <li id="rule-number" class="unmet"><span class="rule-icon"><i class="fa-regular fa-circle"></i></span>1 number</li>
+                                <li id="rule-lower" class="unmet"><span class="rule-icon"><i class="fa-regular fa-circle"></i></span>1 lowercase</li>
+                                <li id="rule-upper" class="unmet"><span class="rule-icon"><i class="fa-regular fa-circle"></i></span>1 uppercase</li>
+                                <li id="rule-special" class="unmet"><span class="rule-icon"><i class="fa-regular fa-circle"></i></span>1 special (!@#$%^&*)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="auth-form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+                    <p id="confirm-hint" class="field-hint taken" style="display:none;">Passwords do not match.</p>
+                </div>
+                <button type="submit" id="submit-btn" class="auth-btn"><i class="fa-solid fa-check"></i> Create Account</button>
+            </form>
+
+            <p class="auth-links">Already have an account? <a href="player-login.html">Log in</a></p>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var pw = document.getElementById('password');
+            var confirmInput = document.getElementById('confirm_password');
+            var confirmHint = document.getElementById('confirm-hint');
+            var pwRulesToggle = document.getElementById('pwRulesToggle');
+            var pwRulesList = document.getElementById('pwRulesList');
+
+            function checkPw() {
+                if (!pw) return;
+                var p = pw.value;
+                var rules = {
+                    'rule-length': p.length >= 8,
+                    'rule-number': /[0-9]/.test(p),
+                    'rule-lower': /[a-z]/.test(p),
+                    'rule-upper': /[A-Z]/.test(p),
+                    'rule-special': /[!@#$%^&*]/.test(p)
+                };
+                for (var id in rules) {
+                    var el = document.getElementById(id);
+                    if (el) {
+                        el.className = rules[id] ? 'met' : 'unmet';
+                        el.querySelector('.rule-icon').innerHTML = rules[id] ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-regular fa-circle"></i>';
+                    }
+                }
+            }
+            if (pw) {
+                pw.addEventListener('input', checkPw);
+                pw.addEventListener('keyup', checkPw);
+            }
+
+            if (pwRulesToggle && pwRulesList) {
+                pwRulesToggle.onclick = function() {
+                    var open = pwRulesList.hidden;
+                    pwRulesList.hidden = !open;
+                    pwRulesToggle.setAttribute('aria-expanded', open);
+                };
+                if (pw) pw.addEventListener('focus', function() {
+                    if (pwRulesList.hidden) {
+                        pwRulesList.hidden = false;
+                        pwRulesToggle.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            }
+
+            function checkConfirm() {
+                if (!confirmInput || !confirmHint) return;
+                var p = pw ? pw.value : '';
+                var c = confirmInput.value;
+                if (c.length === 0) {
+                    confirmHint.style.display = 'none';
+                    return;
+                }
+                if (p !== c) {
+                    confirmHint.style.display = 'block';
+                    confirmHint.className = 'field-hint taken';
+                    confirmHint.textContent = 'Passwords do not match.';
+                } else {
+                    confirmHint.style.display = 'none';
+                }
+            }
+            if (confirmInput) {
+                confirmInput.addEventListener('input', checkConfirm);
+                confirmInput.addEventListener('keyup', checkConfirm);
+            }
+            if (pw) pw.addEventListener('input', checkConfirm);
+        })();
+    </script>
+    <script>
+        (function() {
+            var t = document.getElementById('authNavToggle');
+            var d = document.getElementById('authNavDropdown');
+            if (t && d) {
+                t.onclick = function() {
+                    var open = d.getAttribute('aria-hidden') === 'false';
+                    d.setAttribute('aria-hidden', open ? 'true' : 'false');
+                    t.setAttribute('aria-expanded', open ? 'false' : 'true');
+                };
+                document.addEventListener('click', function(e) {
+                    if (!t.contains(e.target) && !d.contains(e.target)) {
+                        d.setAttribute('aria-hidden', 'true');
+                        t.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>My Games — Easy Play</title>
+    <link rel="stylesheet" href="css/vault.css">
+    <link rel="stylesheet" href="css/player-layout.css">
+    <link rel="stylesheet" href="css/modals.css">
+    <link rel="stylesheet" href="css/my-games.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars-bg" aria-hidden="true">
+        <span class="star" style="left:5%;top:12%;animation-delay:0s;"></span>
+        <span class="star" style="left:18%;top:8%;animation-delay:0.8s;"></span>
+        <span class="star" style="left:32%;top:25%;animation-delay:1.6s;"></span>
+        <span class="star" style="left:45%;top:5%;animation-delay:2.4s;"></span>
+        <span class="star" style="left:58%;top:18%;animation-delay:3.2s;"></span>
+        <span class="star" style="left:72%;top:30%;animation-delay:0.4s;"></span>
+        <span class="star" style="left:88%;top:15%;animation-delay:1.2s;"></span>
+        <span class="star" style="left:12%;top:45%;animation-delay:2s;"></span>
+        <span class="star" style="left:25%;top:55%;animation-delay:2.8s;"></span>
+        <span class="star" style="left:40%;top:70%;animation-delay:0.6s;"></span>
+        <span class="star" style="left:55%;top:48%;animation-delay:0.8s;"></span>
+        <span class="star" style="left:70%;top:62%;animation-delay:1.6s;"></span>
+        <span class="star" style="left:85%;top:75%;animation-delay:2.4s;"></span>
+        <span class="star" style="left:8%;top:82%;animation-delay:3.2s;"></span>
+        <span class="star" style="left:35%;top:90%;animation-delay:0.4s;"></span>
+        <span class="star" style="left:62%;top:85%;animation-delay:1.2s;"></span>
+        <span class="star" style="left:92%;top:42%;animation-delay:2s;"></span>
+        <span class="star" style="left:15%;top:35%;animation-delay:2.8s;"></span>
+        <span class="star" style="left:78%;top:12%;animation-delay:0.6s;"></span>
+        <span class="star" style="left:50%;top:38%;animation-delay:0.8s;"></span>
+        <span class="star" style="left:28%;top:68%;animation-delay:1.6s;"></span>
+        <span class="star" style="left:95%;top:58%;animation-delay:2.4s;"></span>
+        <span class="star" style="left:3%;top:60%;animation-delay:3.2s;"></span>
+        <span class="star" style="left:48%;top:22%;animation-delay:0.4s;"></span>
+    </div>
+    <div class="bg-grid" style="position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.04) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;"></div>
+
+    <div class="player-app">
+        <div class="page-load-bar" id="pageLoadBar" role="progressbar" aria-hidden="true"></div>
+        <header class="player-header">
+            <a href="player-dashboard.html" class="player-header-logo">EASY PLAY</a>
+            <div class="player-header-center">
+                <button type="button" class="player-sweepstakes-btn" id="walletBtn" title="Wallets" style="padding:10px 16px;background:inherit;border:inherit;cursor:pointer;" data-sweepstakes="0.00" data-amount-in-games="0.00">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span class="sweepstakes-amount">$0.00</span>
+                </button>
+            </div>
+            <div class="player-header-right">
+                <div class="player-user-wrap">
+                    <button type="button" class="player-user-btn" id="userBtn" aria-haspopup="true" aria-expanded="false">
+                        <i class="fa-solid fa-crown" style="font-size:0.85em;"></i>
+                        <span>Demo Player</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size:0.7em;opacity:0.8;"></i>
+                    </button>
+                    <div class="player-dropdown" id="userDropdown" aria-hidden="true">
+                        <a href="player-dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+                        <a href="player-dashboard.html"><i class="fa-solid fa-user-pen"></i> My profile</a>
+                        <a href="player-dashboard.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+                        <div class="player-dropdown-divider"></div>
+                        <a href="player-login.html" class="player-dropdown-logout player-dropdown-logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Log out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Modals (match PHP modals.php) -->
+        <div class="modal-overlay" id="walletsModal" aria-hidden="true">
+            <div class="modal-backdrop" data-close="walletsModal"></div>
+            <div class="modal-box modal-wallets">
+                <button type="button" class="modal-close modal-close-cyan" data-close="walletsModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                <h2 class="modal-title">Wallets</h2>
+                <div class="wallets-section">
+                    <div class="wallets-section-header"><i class="fa-solid fa-trophy"></i><span>Sweepstakes</span></div>
+                    <div class="wallets-section-row"><span>Balance</span><strong id="walletsSweepstakesBalance">$0</strong></div>
+                    <div class="wallets-section-row"><span>Amount in Games</span><strong id="walletsAmountInGames">$0</strong></div>
+                </div>
+                <div class="wallets-actions">
+                    <a href="#" class="wallets-action-btn wallets-btn-purchase" id="walletsPurchaseBtn"><i class="fa-solid fa-dollar-sign"></i> Purchase</a>
+                    <a href="#" class="wallets-action-btn wallets-btn-cashout" id="walletsCashoutBtn"><i class="fa-solid fa-money-bill-transfer"></i> Cashout</a>
+                </div>
+            </div>
+        </div>
+        <div class="modal-overlay" id="lowBalanceModal" aria-hidden="true">
+            <div class="modal-backdrop" data-close="lowBalanceModal"></div>
+            <div class="modal-box modal-low-balance">
+                <h2 class="modal-title">LOW BALANCE</h2>
+                <div class="modal-icon-wrap"><i class="fa-solid fa-triangle-exclamation modal-warning-icon"></i></div>
+                <p class="modal-message">Insufficient funds to add credits. Please make a purchase.</p>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn modal-btn-cancel" data-close="lowBalanceModal">Cancel</button>
+                    <button type="button" class="modal-btn modal-btn-primary" id="lowBalancePurchaseBtn">Purchase</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-overlay" id="addCreditsModal" aria-hidden="true">
+            <div class="modal-backdrop" data-close="addCreditsModal"></div>
+            <div class="modal-box">
+                <h2 class="modal-title">Add Credits</h2>
+                <p class="modal-subtitle" id="addCreditsGameName">—</p>
+                <p class="modal-hint">Available in Sweepstakes: <strong id="addCreditsAvailable">$0</strong></p>
+                <div class="modal-form-group">
+                    <label for="addCreditsAmount">Amount (USD)</label>
+                    <input type="number" id="addCreditsAmount" min="0.01" step="0.01" placeholder="0.00">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn modal-btn-cancel" data-close="addCreditsModal">Cancel</button>
+                    <button type="button" class="modal-btn modal-btn-primary" id="addCreditsConfirm">Confirm</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-overlay" id="withdrawCreditsModal" aria-hidden="true">
+            <div class="modal-backdrop" data-close="withdrawCreditsModal"></div>
+            <div class="modal-box">
+                <h2 class="modal-title">Withdraw Credits</h2>
+                <p class="modal-subtitle" id="withdrawCreditsGameName">—</p>
+                <p class="modal-hint">Available in game: <strong id="withdrawCreditsAvailable">$0</strong></p>
+                <div class="modal-form-group">
+                    <label for="withdrawCreditsAmount">Amount (USD)</label>
+                    <input type="number" id="withdrawCreditsAmount" min="0.01" step="0.01" placeholder="0.00">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn modal-btn-cancel" data-close="withdrawCreditsModal">Cancel</button>
+                    <button type="button" class="modal-btn modal-btn-primary" id="withdrawCreditsConfirm">Confirm</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-overlay" id="addGameModal" aria-hidden="true">
+            <div class="modal-backdrop" data-close="addGameModal"></div>
+            <div class="modal-box modal-add-game">
+                <div class="modal-add-game-header">
+                    <h2 class="modal-title">Add a game</h2>
+                    <button type="button" class="modal-close modal-close-cyan" data-close="addGameModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-add-game-grid" id="addGameModalGrid">
+                    <button type="button" class="add-game-tile" data-game-id="9" data-game-name="Ultra Panda"><img src="assets/games/Ultra Panda.png" alt="Ultra Panda"><span>Ultra Panda</span></button>
+                    <button type="button" class="add-game-tile" data-game-id="10" data-game-name="Blue Dragons"><img src="assets/games/Blue Dragons.png" alt="Blue Dragons"><span>Blue Dragons</span></button>
+                    <button type="button" class="add-game-tile" data-game-id="11" data-game-name="E Game"><img src="assets/games/E Game.png" alt="E Game"><span>E Game</span></button>
+                    <button type="button" class="add-game-tile" data-game-id="12" data-game-name="Glamour Join Online"><img src="assets/games/Glamour Join Online.png" alt="Glamour Join Online"><span>Glamour Join Online</span></button>
+                    <button type="button" class="add-game-tile" data-game-id="13" data-game-name="Milky Way"><img src="assets/games/Milky Way.png" alt="Milky Way"><span>Milky Way</span></button>
+                    <button type="button" class="add-game-tile" data-game-id="14" data-game-name="Vblink"><img src="assets/games/Vblink.png" alt="Vblink"><span>Vblink</span></button>
+                </div>
+                <div class="modal-add-game-actions">
+                    <button type="button" class="modal-btn modal-btn-cancel" data-close="addGameModal">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="purchaseModal" aria-hidden="true">
+            <div class="modal-backdrop" data-close="purchaseModal"></div>
+            <div class="modal-box modal-purchase">
+                <div class="purchase-modal-header">
+                    <div class="purchase-header-bg"></div>
+                    <h2 class="modal-title">PURCHASE</h2>
+                    <button type="button" class="modal-close modal-close-green" data-close="purchaseModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="purchase-progress" id="purchaseProgress">
+                    <div class="purchase-progress-step purchase-progress-current" data-step="1" id="purchaseStepIndicator1">
+                        <span class="purchase-progress-circle"><span class="step-num">1</span></span>
+                        <span class="purchase-progress-label">Payment method</span>
+                    </div>
+                    <div class="purchase-progress-line"></div>
+                    <div class="purchase-progress-step" data-step="2" id="purchaseStepIndicator2">
+                        <span class="purchase-progress-circle"><span class="step-num">2</span></span>
+                        <span class="purchase-progress-label">Pay</span>
+                    </div>
+                </div>
+                <div class="purchase-step-content" id="purchaseStep1">
+                    <div class="purchase-step1-top">
+                        <p class="purchase-balance"><i class="fa-solid fa-building-columns"></i> CURRENT BALANCE: <strong id="purchaseCurrentBalance">$0</strong></p>
+                        <a href="#" class="purchase-fees-link" id="purchaseFeesLink"><i class="fa-solid fa-file-invoice-dollar"></i> Transaction fees</a>
+                    </div>
+                    <div class="purchase-method-prompt">
+                        <p class="purchase-label">Choose your payment method:</p>
+                        <span class="purchase-auto-note">All purchases are processed automatically</span>
+                    </div>
+                    <div class="purchase-methods-grid purchase-methods-grid-3col">
+                        <button type="button" class="purchase-method-card purchase-method-card-tier" data-method="tierlock_visa" data-label="TIERLOCK" data-bonus="10">
+                            <span class="purchase-card-badges"><span class="purchase-bonus-tag-sm">10% BONUS</span></span>
+                            <span class="purchase-card-logos"><i class="fa-brands fa-cc-visa"></i><i class="fa-brands fa-cc-mastercard"></i><i class="fa-brands fa-cc-google-pay"></i><i class="fa-brands fa-cc-apple-pay"></i><i class="fa-solid fa-lock purchase-lockpay-icon"></i></span>
+                            <span class="purchase-card-label">TIERLOCK</span>
+                        </button>
+                        <button type="button" class="purchase-method-card purchase-method-card-tier" data-method="tierlock_cash" data-label="TIERLOCK" data-bonus="10">
+                            <span class="purchase-card-badges"><span class="purchase-bonus-tag-sm">10% BONUS</span></span>
+                            <span class="purchase-card-icon"><i class="fa-solid fa-dollar-sign"></i></span>
+                            <span class="purchase-card-label">TIERLOCK</span>
+                        </button>
+                        <button type="button" class="purchase-method-card" data-method="qadirah" data-label="QADIRAH">
+                            <span class="purchase-card-badges"><span class="purchase-qadirah-logo">QADIRAH</span></span>
+                            <span class="purchase-card-logos"><i class="fa-brands fa-cc-visa"></i><i class="fa-brands fa-cc-mastercard"></i></span>
+                            <span class="purchase-card-label">QADIRAH</span>
+                        </button>
+                        <button type="button" class="purchase-method-card" data-method="cashapp" data-label="CASHAPP (AX)">
+                            <span class="purchase-card-badges"></span>
+                            <span class="purchase-card-icon"><i class="fa-solid fa-dollar-sign"></i></span>
+                            <span class="purchase-card-label">CASHAPP (AX)</span>
+                        </button>
+                        <button type="button" class="purchase-method-card purchase-method-card-tier" data-method="bitcoin" data-label="BITCOIN" data-bonus="50">
+                            <span class="purchase-card-badges"><span class="purchase-bonus-tag-sm purchase-bonus-50">50% BONUS</span></span>
+                            <span class="purchase-card-icon"><i class="fa-brands fa-bitcoin"></i></span>
+                            <span class="purchase-card-label">BITCOIN</span>
+                        </button>
+                        <button type="button" class="purchase-method-card" data-method="usdc" data-label="USDC SOL - SOLANA">
+                            <span class="purchase-card-badges"></span>
+                            <span class="purchase-card-icon purchase-solana-icon"><i class="fa-solid fa-coins"></i></span>
+                            <span class="purchase-card-label">USDC SOL - SOLANA</span>
+                        </button>
+                    </div>
+                    <div class="modal-actions" style="margin-top:20px;">
+                        <button type="button" class="modal-btn modal-btn-cancel" data-close="purchaseModal">Cancel</button>
+                        <button type="button" class="modal-btn modal-btn-primary modal-btn-green" id="purchaseNext">Next</button>
+                    </div>
+                </div>
+                <div class="purchase-step-content" id="purchaseStep2" style="display:none;">
+                    <div class="purchase-summary-row">
+                        <p class="purchase-balance-inline"><i class="fa-solid fa-building-columns"></i> CURRENT BALANCE: <strong id="purchaseCurrentBalance2">$0</strong></p>
+                        <p class="purchase-method-selected"><i class="fa-solid fa-credit-card"></i> <strong id="purchaseMethodLabel">—</strong></p>
+                    </div>
+                    <div class="purchase-details-header">
+                        <p class="purchase-label">PURCHASE DETAILS: (Amount in USD)</p>
+                        <span class="purchase-bonus-tag" id="purchaseBonusTag" style="display:none;"></span>
+                    </div>
+                    <div class="purchase-amounts">
+                        <button type="button" class="purchase-amount-btn" data-amount="10">$10</button>
+                        <button type="button" class="purchase-amount-btn" data-amount="15">$15</button>
+                        <button type="button" class="purchase-amount-btn" data-amount="20">$20</button>
+                        <button type="button" class="purchase-amount-btn" data-amount="25">$25</button>
+                        <button type="button" class="purchase-amount-btn" data-amount="40">$40</button>
+                        <button type="button" class="purchase-amount-btn" data-amount="60">$60</button>
+                        <button type="button" class="purchase-amount-btn" data-amount="100">$100</button>
+                        <button type="button" class="purchase-amount-btn" data-amount="150">$150</button>
+                        <button type="button" class="purchase-amount-btn" data-amount="200">$200</button>
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Amount in USD</label>
+                        <input type="text" id="purchaseAmountInput" placeholder="$ 0" inputmode="decimal">
+                        <p class="form-hint">Min. $10 - Max. $200</p>
+                    </div>
+                    <div class="modal-form-group">
+                        <label>Phone number <span class="field-required">Required</span></label>
+                        <input type="tel" id="purchasePhoneInput" placeholder="(816) 555 1234">
+                    </div>
+                    <div class="purchase-terms-row">
+                        <input type="checkbox" id="purchaseTermsCheck" required>
+                        <label for="purchaseTermsCheck">By checking this box, I confirm I'm over 21 and agree to the <a href="index.html" target="_blank" rel="noopener noreferrer" class="purchase-terms-link">terms</a>, <a href="index.html" target="_blank" rel="noopener noreferrer" class="purchase-terms-link">conditions</a>, and <a href="index.html" target="_blank" rel="noopener noreferrer" class="purchase-terms-link">rules</a>.</label>
+                    </div>
+                    <div class="modal-actions" style="margin-top:20px;">
+                        <button type="button" class="modal-btn modal-btn-back" id="purchaseBack">Back</button>
+                        <button type="button" class="modal-btn modal-btn-primary modal-btn-green" id="purchasePay">Pay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="cashoutModal" aria-hidden="true">
+            <div class="modal-backdrop" data-close="cashoutModal"></div>
+            <div class="modal-box modal-cashout modal-cashout-purchase-style">
+                <div class="cashout-modal-header purchase-modal-header">
+                    <div class="purchase-header-bg"></div>
+                    <h2 class="modal-title">CASHOUT</h2>
+                    <button type="button" class="modal-close modal-close-red" data-close="cashoutModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="cashout-progress" id="cashoutProgress">
+                    <div class="cashout-progress-step cashout-progress-current" data-step="1" id="cashoutStepIndicator1">
+                        <span class="cashout-progress-circle"><span class="step-num">1</span></span>
+                        <span class="cashout-progress-label">Cashout method</span>
+                    </div>
+                    <div class="cashout-progress-line"></div>
+                    <div class="cashout-progress-step" data-step="2" id="cashoutStepIndicator2">
+                        <span class="cashout-progress-circle"><span class="step-num">2</span></span>
+                        <span class="cashout-progress-label">Transaction Details</span>
+                    </div>
+                    <div class="cashout-progress-line"></div>
+                    <div class="cashout-progress-step" data-step="3" id="cashoutStepIndicator3">
+                        <span class="cashout-progress-circle"><span class="step-num">3</span></span>
+                        <span class="cashout-progress-label">Confirmation</span>
+                    </div>
+                </div>
+                <div class="cashout-step-content" id="cashoutStep1">
+                    <p class="cashout-disclaimer">Cashouts have a processing time and are not instant. It can take up to 24 hours to receive your Cashout:</p>
+                    <div class="cashout-methods-grid purchase-methods-grid purchase-methods-grid-3col">
+                        <button type="button" class="cashout-method-card purchase-method-card" data-method="cashapp" data-label="CASHAPP (AX)">
+                            <span class="cashout-card-icon purchase-card-icon"><i class="fa-solid fa-dollar-sign"></i></span>
+                            <span class="cashout-card-label purchase-card-label">CASHAPP (AX)</span>
+                            <span class="cashout-card-limits">Min. $100 - Max. $1500</span>
+                            <span class="cashout-card-time"><i class="fa-solid fa-clock"></i> 24 hours</span>
+                        </button>
+                        <button type="button" class="cashout-method-card purchase-method-card" data-method="paypal" data-label="PAYPAL (AX)">
+                            <span class="cashout-card-icon purchase-card-icon"><i class="fa-brands fa-paypal"></i></span>
+                            <span class="cashout-card-label purchase-card-label">PAYPAL (AX)</span>
+                            <span class="cashout-card-limits">Min. $100 - Max. $1500</span>
+                            <span class="cashout-card-time"><i class="fa-solid fa-clock"></i> 24 hours</span>
+                        </button>
+                        <button type="button" class="cashout-method-card purchase-method-card" data-method="ach" data-label="ACH (INSTANT)">
+                            <span class="cashout-card-badge purchase-card-badges"><span class="purchase-tier-tag cashout-lockpay-badge"><i class="fa-solid fa-lock"></i> LockPay</span></span>
+                            <span class="cashout-card-icon purchase-card-icon"><i class="fa-solid fa-university"></i></span>
+                            <span class="cashout-card-label purchase-card-label">ACH (INSTANT)</span>
+                            <span class="cashout-card-limits">Min. $100 - Max. $1500</span>
+                            <span class="cashout-card-time"><i class="fa-solid fa-clock"></i> 24 hours</span>
+                        </button>
+                    </div>
+                    <div class="modal-actions" style="margin-top:20px;">
+                        <button type="button" class="modal-btn modal-btn-cancel modal-btn-cashout-cancel" data-close="cashoutModal">Cancel</button>
+                        <button type="button" class="modal-btn modal-btn-cashout-next" id="cashoutNext">Next</button>
+                    </div>
+                </div>
+                <div class="cashout-step-content" id="cashoutStep2" style="display:none;">
+                    <div class="cashout-sweepstakes-wrap">
+                        <div class="cashout-step2-sweepstakes" id="cashoutSweepstakesBtn"><i class="fa-solid fa-trophy"></i> SWEEPSTAKES <i class="fa-solid fa-circle-question cashout-sweepstakes-help"></i></div>
+                        <div class="cashout-sweepstakes-tooltip" id="cashoutSweepstakesTooltip" aria-hidden="true">
+                            <strong>Sweepstakes Games selected</strong>
+                            <span>Credits will be reflected exclusively in the Sweepstakes Wallet</span>
+                        </div>
+                    </div>
+                    <div class="cashout-summary-row">
+                        <p class="cashout-balance-inline"><i class="fa-solid fa-building-columns"></i> CURRENT BALANCE: <strong id="cashoutCurrentBalance2">$0</strong></p>
+                        <p class="cashout-method-selected" id="cashoutMethodDisplay"><i class="fa-brands fa-paypal"></i> <strong id="cashoutMethodLabel">—</strong></p>
+                    </div>
+                    <div class="cashout-details-header">
+                        <p class="cashout-label">CASHOUT DETAILS: (Amount in USD)</p>
+                    </div>
+                    <div class="cashout-details-fields cashout-details-stack">
+                        <div class="modal-form-group" id="cashoutAmountGroup">
+                            <label>Amount in USD</label>
+                            <input type="text" id="cashoutAmountInput" placeholder="$ 0" inputmode="decimal" data-min="100" data-max="1500">
+                            <p class="form-hint">Min. $100 - Max. $1500 / Every 24 hours</p>
+                            <p class="cashout-amount-error" id="cashoutAmountError" role="alert" style="display:none;"></p>
+                        </div>
+                        <div class="modal-form-group" id="cashoutCashtagWrap">
+                            <label>Input YOUR CASHTAG</label>
+                            <input type="text" id="cashoutCashtagInput" placeholder="$CASHTAG">
+                        </div>
+                        <div class="modal-form-group" id="cashoutPaypalWrap" style="display:none;">
+                            <label>Email <span class="field-required">Required</span></label>
+                            <input type="email" id="cashoutPaypalInput" placeholder="email@example.com">
+                        </div>
+                    </div>
+                    <div class="modal-actions" style="margin-top:20px;">
+                        <button type="button" class="modal-btn modal-btn-back" id="cashoutBack">Back</button>
+                        <button type="button" class="modal-btn modal-btn-cashout-next" id="cashoutNext2">Next</button>
+                    </div>
+                </div>
+                <div class="cashout-step-content" id="cashoutStep3" style="display:none;">
+                    <div class="cashout-confirmation-summary">
+                        <p class="cashout-confirm-label">Review your cashout</p>
+                        <p class="cashout-confirm-row"><span>Method:</span> <strong id="cashoutConfirmMethod">—</strong></p>
+                        <p class="cashout-confirm-row"><span>Amount:</span> <strong id="cashoutConfirmAmount">—</strong></p>
+                        <p class="cashout-confirm-row"><span>Recipient:</span> <strong id="cashoutConfirmRecipient">—</strong></p>
+                    </div>
+                    <div class="modal-actions" style="margin-top:20px;">
+                        <button type="button" class="modal-btn modal-btn-back" id="cashoutBack2">Back</button>
+                        <button type="button" class="modal-btn modal-btn-cashout-next" id="cashoutConfirm">Confirm</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        window.PLAYER_DATA = {
+            sweepstakesBalance: 0,
+            gameUrls: {
+                1:'https://play.firekirin.xyz/',2:'http://web.orionstars.org/hot_play/orionstars_pc/',
+                3:'https://download.gamevault999.com/',4:'https://playgd.mobi/SSLobby/m5682.2/web-mobile/index.html',
+                5:'https://www.goldentreasure.mobi/',6:'https://dl.juwa777.com/',
+                7:'https://play.pandamaster.vip/web_game/pandamaster777_pc/',8:'https://river777.net/',
+                9:'https://www.ultrapanda.club/',10:'http://app.bluedragon777.com/',
+                11:'https://www.egame99.club/',12:'https://www.glamourspin.mobi/',
+                13:'https://milkywayapp.xyz/',14:'https://www.vblink777.club/'
+            },
+            games: [
+                {id:1,name:'Jackpot Fire Kirin',balance:0,thumb:'assets/games/Jackpot Fire Kirin.png'},
+                {id:2,name:'Orion Stars',balance:0,thumb:'assets/games/Orion Stars.png'},
+                {id:3,name:'Game Vault',balance:0,thumb:'assets/games/Game Vault.jpg'},
+                {id:4,name:'Golden Dragon',balance:0,thumb:'assets/games/Golden Dragon.png'},
+                {id:5,name:'Golden Treasure',balance:0,thumb:'assets/games/Golden Treasure.png'},
+                {id:6,name:'Juwa Online',balance:0,thumb:'assets/games/Juwa Online.png'},
+                {id:7,name:'Panda Master',balance:0,thumb:'assets/games/Panda Master.png'},
+                {id:8,name:'River Sweeps',balance:0,thumb:'assets/games/River Sweeps.png'},
+                {id:9,name:'Ultra Panda',balance:0,thumb:'assets/games/Ultra Panda.png'},
+                {id:10,name:'Blue Dragons',balance:0,thumb:'assets/games/Blue Dragons.png'},
+                {id:11,name:'E Game',balance:0,thumb:'assets/games/E Game.png'},
+                {id:12,name:'Glamour Join Online',balance:0,thumb:'assets/games/Glamour Join Online.png'},
+                {id:13,name:'Milky Way',balance:0,thumb:'assets/games/Milky Way.png'},
+                {id:14,name:'Vblink',balance:0,thumb:'assets/games/Vblink.png'}
+            ]
+        };
+        </script>
+
+        <div class="player-body">
+            <main class="player-main">
+
+        <div class="my-games-hero my-games-hero-video">
+            <div class="my-games-hero-video-wrap" id="dashboardVideoWrap">
+                <video class="my-games-hero-video-el" autoplay muted loop playsinline width="1" height="1" onerror="document.getElementById('dashboardVideoWrap')&&document.getElementById('dashboardVideoWrap').classList.add('no-video')">
+                    <source src="assets/games/Dashboard Video.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <h1 class="my-games-title">My Games</h1>
+
+        <div class="my-games-find-section">
+            <div class="my-games-find-row">
+                <h2 class="my-games-find-title">Find your favorite game!</h2>
+                <div class="my-games-search-wrap">
+                    <input type="text" class="my-games-search-input" id="findGameInput" placeholder="Find your favorite game" autocomplete="off">
+                    <i class="fa-solid fa-chevron-down my-games-search-dropdown-icon" aria-hidden="true"></i>
+                    <div class="my-games-search-dropdown" id="findGameDropdown" aria-hidden="true">
+                        <div class="my-games-search-dropdown-list" id="findGameDropdownList"></div>
+                    </div>
+                </div>
+                <button type="button" class="my-games-add-btn" id="findSectionAddGameBtn">
+                    <span class="my-games-add-btn-text">Add new game</span>
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="game-cards-grid" id="gameCardsGrid">
+            <div class="game-account-card" data-game-id="1">
+                <div class="game-account-header">
+                    <img src="assets/games/Jackpot Fire Kirin.png" alt="Jackpot Fire Kirin" class="game-account-thumb">
+                    <span class="game-account-name">Jackpot Fire Kirin</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="1"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12345</span><button type="button" class="copy-btn" data-copy="EP-12345" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="1"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="1"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="2">
+                <div class="game-account-header">
+                    <img src="assets/games/Orion Stars.png" alt="Orion Stars" class="game-account-thumb">
+                    <span class="game-account-name">Orion Stars</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="2"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12346</span><button type="button" class="copy-btn" data-copy="EP-12346" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="2"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="2"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="3">
+                <div class="game-account-header">
+                    <img src="assets/games/Game Vault.jpg" alt="Game Vault" class="game-account-thumb">
+                    <span class="game-account-name">Game Vault</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="3"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12347</span><button type="button" class="copy-btn" data-copy="EP-12347" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="3"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="3"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="4">
+                <div class="game-account-header">
+                    <img src="assets/games/Golden Dragon.png" alt="Golden Dragon" class="game-account-thumb">
+                    <span class="game-account-name">Golden Dragon</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="4"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12348</span><button type="button" class="copy-btn" data-copy="EP-12348" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="4"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="4"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="5">
+                <div class="game-account-header">
+                    <img src="assets/games/Golden Treasure.png" alt="Golden Treasure" class="game-account-thumb">
+                    <span class="game-account-name">Golden Treasure</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="5"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12349</span><button type="button" class="copy-btn" data-copy="EP-12349" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="5"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="5"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="6">
+                <div class="game-account-header">
+                    <img src="assets/games/Juwa Online.png" alt="Juwa Online" class="game-account-thumb">
+                    <span class="game-account-name">Juwa Online</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="6"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12350</span><button type="button" class="copy-btn" data-copy="EP-12350" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="6"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="6"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="7">
+                <div class="game-account-header">
+                    <img src="assets/games/Panda Master.png" alt="Panda Master" class="game-account-thumb">
+                    <span class="game-account-name">Panda Master</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="7"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12351</span><button type="button" class="copy-btn" data-copy="EP-12351" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="7"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="7"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="8">
+                <div class="game-account-header">
+                    <img src="assets/games/River Sweeps.png" alt="River Sweeps" class="game-account-thumb">
+                    <span class="game-account-name">River Sweeps</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="8"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12352</span><button type="button" class="copy-btn" data-copy="EP-12352" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="8"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="8"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-add-card" id="addGameCard">
+                <div class="game-add-card-inner">
+                    <i class="fa-solid fa-plus game-add-icon"></i>
+                    <span class="game-add-label">Add new game</span>
+                    <button type="button" class="game-add-btn" id="addGameBtn"><i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="hiddenGameCards" style="display:none;">
+            <div class="game-account-card" data-game-id="9">
+                <div class="game-account-header">
+                    <img src="assets/games/Ultra Panda.png" alt="Ultra Panda" class="game-account-thumb">
+                    <span class="game-account-name">Ultra Panda</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="9"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12353</span><button type="button" class="copy-btn" data-copy="EP-12353" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="9"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="9"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="10">
+                <div class="game-account-header">
+                    <img src="assets/games/Blue Dragons.png" alt="Blue Dragons" class="game-account-thumb">
+                    <span class="game-account-name">Blue Dragons</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="10"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12354</span><button type="button" class="copy-btn" data-copy="EP-12354" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="10"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="10"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="11">
+                <div class="game-account-header">
+                    <img src="assets/games/E Game.png" alt="E Game" class="game-account-thumb">
+                    <span class="game-account-name">E Game</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="11"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12355</span><button type="button" class="copy-btn" data-copy="EP-12355" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="11"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="11"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="12">
+                <div class="game-account-header">
+                    <img src="assets/games/Glamour Join Online.png" alt="Glamour Join Online" class="game-account-thumb">
+                    <span class="game-account-name">Glamour Join Online</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="12"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12356</span><button type="button" class="copy-btn" data-copy="EP-12356" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="12"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="12"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="13">
+                <div class="game-account-header">
+                    <img src="assets/games/Milky Way.png" alt="Milky Way" class="game-account-thumb">
+                    <span class="game-account-name">Milky Way</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="13"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12357</span><button type="button" class="copy-btn" data-copy="EP-12357" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="13"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="13"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+            <div class="game-account-card" data-game-id="14">
+                <div class="game-account-header">
+                    <img src="assets/games/Vblink.png" alt="Vblink" class="game-account-thumb">
+                    <span class="game-account-name">Vblink</span>
+                    <span class="game-account-status">Active</span>
+                </div>
+                <div class="game-account-balance">$0.00</div>
+                <button type="button" class="btn-refresh-balance" data-game="14"><i class="fa-solid fa-rotate"></i> Refresh Balance</button>
+                <div class="game-account-detail">Game ID: <span>EP-12358</span><button type="button" class="copy-btn" data-copy="EP-12358" title="Copy"><i class="fa-solid fa-copy"></i></button></div>
+                <div class="game-account-detail">Safe: 0</div>
+                <div class="game-account-detail">Password: *** <button type="button" class="copy-btn" style="font-size:0.8rem;">Reset Password</button></div>
+                <p style="font-size:0.75rem;color:rgba(255,250,240,0.6);margin-top:4px;">(Password will only be sent or visualized on your email)</p>
+                <div class="game-account-actions">
+                    <button type="button" class="btn-add-credits" data-game="14"><i class="fa-solid fa-plus"></i> Add Credits</button>
+                    <button type="button" class="btn-withdraw-credits" data-game="14"><i class="fa-solid fa-minus"></i> Withdraw Credits</button>
+                </div>
+                <a href="#" class="btn-play-now" onclick="return false;"><i class="fa-solid fa-play"></i> Play Now</a>
+            </div>
+        </div>
+
+        </main>
+        </div>
+
+        <div class="player-bottom-bar">
+            <a href="#" class="player-bottom-btn player-bottom-purchase active" id="sidebarPurchase" data-open-purchase-modal="1">
+                <i class="fa-solid fa-dollar-sign"></i> Purchase
+            </a>
+            <a href="#" class="player-bottom-btn player-bottom-cashout" id="sidebarCashout" data-open-cashout-modal="1">
+                <i class="fa-solid fa-money-bill-transfer"></i> Cashout
+            </a>
+        </div>
+    </div>
+
+    <div class="chat-support-fab" id="chatSupportFab">
+        <button type="button" class="chat-support-btn" id="chatSupportBtn" aria-label="Chat support" aria-expanded="false">
+            <i class="fa-solid fa-comments"></i>
+        </button>
+        <div class="chat-support-dropdown" id="chatSupportDropdown" aria-hidden="true">
+            <span class="chat-support-label">Chat with us</span>
+            <a href="https://wa.me/1234567890" target="_blank" rel="noopener" class="chat-support-link chat-wa" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            <a href="https://t.me/lotus_support" target="_blank" rel="noopener" class="chat-support-link chat-tg" title="Telegram"><i class="fa-brands fa-telegram"></i> Telegram</a>
+            <a href="https://m.me/lotusvault" target="_blank" rel="noopener" class="chat-support-link chat-fb" title="Messenger"><i class="fa-brands fa-facebook-messenger"></i> Messenger</a>
+        </div>
+    </div>
+    <style>
+    .chat-support-fab { position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); right: max(20px, env(safe-area-inset-right)); z-index: 998; }
+    .chat-support-btn { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #00ffff, #00b8d4); color: #0a0a0f; border: none; cursor: pointer; box-shadow: 0 4px 20px rgba(0,255,255,0.4); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; transition: all 0.3s; }
+    .chat-support-btn:hover { transform: scale(1.05); box-shadow: 0 6px 28px rgba(0,255,255,0.5); }
+    .chat-support-dropdown { position: absolute; bottom: 64px; right: 0; min-width: 180px; background: rgba(15,15,25,0.98); border: 1px solid rgba(0,255,255,0.3); border-radius: 12px; padding: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); display: none; flex-direction: column; gap: 6px; }
+    .chat-support-dropdown[aria-hidden="false"] { display: flex; }
+    .chat-support-label { font-size: 0.75rem; color: rgba(0,255,255,0.7); margin-bottom: 4px; }
+    .chat-support-link { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
+    .chat-support-link:hover { background: rgba(255,255,255,0.08); }
+    .chat-wa { color: #25d366; } .chat-tg { color: #0088cc; } .chat-fb { color: #0084ff; }
+    </style>
+
+    <script src="assets/js/player-dashboard.js"></script>
+</body>
+</html>

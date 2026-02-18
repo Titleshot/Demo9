@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Player Login — Easy Play</title>
+    <link rel="stylesheet" href="css/vault.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/auth-pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(30, 58, 95, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 58, 95, 0.15) 1px, transparent 1px);
+            background-size: clamp(30px, 8vw, 50px) clamp(30px, 8vw, 50px);
+            pointer-events: none;
+        }
+        .glow-orb {
+            position: fixed;
+            width: clamp(200px, 50vw, 600px);
+            height: clamp(200px, 50vw, 600px);
+            border-radius: 50%;
+            filter: blur(clamp(60px, 15vw, 120px));
+            opacity: 0.12;
+            pointer-events: none;
+        }
+        .glow-orb:nth-child(1) { background: #e8c547; top: -15%; left: -15%; }
+        .glow-orb:nth-child(2) { background: #2c5282; bottom: -15%; right: -15%; }
+        .glow-orb:nth-child(3) { background: #1e3a5f; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        /* Coin burst overlay (preview) */
+        .login-success-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 22, 36, 0.85);
+            pointer-events: none;
+        }
+        .login-success-overlay.active { display: flex; }
+        .coin-burst {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: 50%;
+            top: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            font-size: 18px;
+            color: #e8c547;
+            opacity: 0;
+            animation: coinFly 0.7s ease-out forwards;
+            text-shadow: 0 0 12px rgba(232, 197, 71, 0.8);
+        }
+        @keyframes coinFly {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--end-x), var(--end-y)) scale(0.3); }
+        }
+        .coin-burst:nth-child(1)  { --end-x: 80px;  --end-y: -120px; animation-delay: 0s; }
+        .coin-burst:nth-child(2)  { --end-x: 120px; --end-y: -80px;  animation-delay: 0.01s; }
+        .coin-burst:nth-child(3)  { --end-x: 140px; --end-y: 0;     animation-delay: 0.02s; }
+        .coin-burst:nth-child(4)  { --end-x: 120px; --end-y: 80px;  animation-delay: 0.03s; }
+        .coin-burst:nth-child(5)  { --end-x: 80px;  --end-y: 120px; animation-delay: 0.04s; }
+        .coin-burst:nth-child(6)  { --end-x: 0;     --end-y: 140px; animation-delay: 0.05s; }
+        .coin-burst:nth-child(7)  { --end-x: -80px; --end-y: 120px; animation-delay: 0.06s; }
+        .coin-burst:nth-child(8)  { --end-x: -120px; --end-y: 80px; animation-delay: 0.07s; }
+        .coin-burst:nth-child(9)  { --end-x: -140px; --end-y: 0;    animation-delay: 0.08s; }
+        .coin-burst:nth-child(10) { --end-x: -120px; --end-y: -80px; animation-delay: 0.09s; }
+        .coin-burst:nth-child(11) { --end-x: -80px; --end-y: -120px; animation-delay: 0.1s; }
+        .coin-burst:nth-child(12) { --end-x: 0;     --end-y: -140px; animation-delay: 0.11s; }
+        .coin-burst:nth-child(13) { --end-x: 100px; --end-y: -60px; animation-delay: 0.02s; }
+        .coin-burst:nth-child(14) { --end-x: 100px; --end-y: 60px;  animation-delay: 0.04s; }
+        .coin-burst:nth-child(15) { --end-x: -100px; --end-y: 60px; animation-delay: 0.06s; }
+        .coin-burst:nth-child(16) { --end-x: -100px; --end-y: -60px; animation-delay: 0.08s; }
+        .coin-burst:nth-child(17) { --end-x: 70px;  --end-y: -100px; animation-delay: 0.01s; }
+        .coin-burst:nth-child(18) { --end-x: -70px; --end-y: -100px; animation-delay: 0.03s; }
+        .coin-burst:nth-child(19) { --end-x: -70px; --end-y: 100px; animation-delay: 0.05s; }
+        .coin-burst:nth-child(20) { --end-x: 70px;  --end-y: 100px; animation-delay: 0.07s; }
+        .coin-burst:nth-child(21) { --end-x: 130px; --end-y: -50px; animation-delay: 0.02s; }
+        .coin-burst:nth-child(22) { --end-x: 130px; --end-y: 50px;  animation-delay: 0.05s; }
+        .coin-burst:nth-child(23) { --end-x: -130px; --end-y: 50px; animation-delay: 0.07s; }
+        .coin-burst:nth-child(24) { --end-x: -130px; --end-y: -50px; animation-delay: 0.04s; }
+        .coin-burst:nth-child(25) { --end-x: 50px;  --end-y: -130px; animation-delay: 0.03s; }
+        .coin-burst:nth-child(26) { --end-x: -50px; --end-y: -130px; animation-delay: 0.06s; }
+        .coin-burst:nth-child(27) { --end-x: -50px; --end-y: 130px; animation-delay: 0.02s; }
+        .coin-burst:nth-child(28) { --end-x: 50px;  --end-y: 130px; animation-delay: 0.08s; }
+        .coin-burst:nth-child(29) { --end-x: 110px; --end-y: -110px; animation-delay: 0.04s; }
+        .coin-burst:nth-child(30) { --end-x: -110px; --end-y: -110px; animation-delay: 0.01s; }
+        .coin-burst:nth-child(31) { --end-x: -110px; --end-y: 110px; animation-delay: 0.06s; }
+        .coin-burst:nth-child(32) { --end-x: 110px; --end-y: 110px; animation-delay: 0.03s; }
+        .coin-burst:nth-child(33) { --end-x: 60px;  --end-y: -90px; animation-delay: 0.05s; }
+        .coin-burst:nth-child(34) { --end-x: -60px; --end-y: 90px;  animation-delay: 0.02s; }
+        .coin-burst:nth-child(35) { --end-x: 90px;  --end-y: -70px; animation-delay: 0.07s; }
+        .coin-burst:nth-child(36) { --end-x: -90px; --end-y: -70px; animation-delay: 0.04s; }
+    </style>
+</head>
+<body class="home-page auth-page">
+    <header class="auth-header">
+        <div class="auth-inner">
+            <a href="index.html" class="auth-logo">EASY PLAY</a>
+            <button type="button" class="nav-toggle auth-nav-toggle" id="authNavToggle" aria-label="Open menu" aria-expanded="false">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <nav class="nav-dropdown auth-nav-dropdown" id="authNavDropdown" aria-hidden="true">
+                <a href="player-login.html"><i class="fa-solid fa-ticket"></i> Player Login</a>
+                <a href="register.html" class="btn-register"><i class="fa-solid fa-user-plus"></i> Create Account</a>
+                <a href="index.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+                <a href="index.html"><i class="fa-solid fa-file-lines"></i> Terms & Conditions</a>
+            </nav>
+        </div>
+    </header>
+    <div class="stars-bg" aria-hidden="true">
+        <span class="star" style="left:5%;top:12%;animation-delay:0s;"></span>
+        <span class="star" style="left:18%;top:8%;animation-delay:0.8s;"></span>
+        <span class="star" style="left:32%;top:25%;animation-delay:1.6s;"></span>
+        <span class="star" style="left:45%;top:5%;animation-delay:2.4s;"></span>
+        <span class="star" style="left:58%;top:18%;animation-delay:3.2s;"></span>
+        <span class="star" style="left:72%;top:30%;animation-delay:0.4s;"></span>
+        <span class="star" style="left:88%;top:15%;animation-delay:1.2s;"></span>
+        <span class="star" style="left:12%;top:45%;animation-delay:2s;"></span>
+        <span class="star" style="left:25%;top:55%;animation-delay:2.8s;"></span>
+        <span class="star" style="left:40%;top:70%;animation-delay:0.6s;"></span>
+    </div>
+    <div class="bg-grid"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <a href="index.html" class="auth-back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+            <h1 class="auth-logo-text pulse">EASY PLAY</h1>
+            <p class="auth-tagline">Player Portal</p>
+
+            <form id="loginForm" action="player-dashboard.html" method="get">
+                <div class="auth-form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus>
+                </div>
+                <div class="auth-form-group password-row">
+                    <div class="auth-form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <p class="forgot-link"><a href="index.html">Forgot password?</a></p>
+                </div>
+                <button type="submit" class="auth-btn"><i class="fa-solid fa-right-to-bracket"></i> Enter Easy Play</button>
+            </form>
+            <p class="auth-links">
+                Don't have an account? <a href="register.html">Create Account</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="loginSuccessOverlay" class="login-success-overlay">
+        <i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i><i class="fa-solid fa-coins coin-burst"></i>
+    </div>
+
+    <style>.pulse { animation: pulse 2s ease-in-out infinite; } @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }</style>
+    <script>
+        (function() {
+            var form = document.getElementById('loginForm');
+            var overlay = document.getElementById('loginSuccessOverlay');
+            if (form && overlay) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    overlay.classList.add('active');
+                    setTimeout(function() {
+                        window.location.href = 'player-dashboard.html';
+                    }, 900);
+                });
+            }
+            var t = document.getElementById('authNavToggle');
+            var d = document.getElementById('authNavDropdown');
+            if (t && d) {
+                t.onclick = function() {
+                    var open = d.getAttribute('aria-hidden') === 'false';
+                    d.setAttribute('aria-hidden', open ? 'true' : 'false');
+                    t.setAttribute('aria-expanded', open ? 'false' : 'true');
+                };
+                document.addEventListener('click', function(e) {
+                    if (!t.contains(e.target) && !d.contains(e.target)) {
+                        d.setAttribute('aria-hidden', 'true');
+                        t.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

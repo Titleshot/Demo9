@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Terms and Conditions — Easy Play</title>
+    <link rel="stylesheet" href="css/vault.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .terms-page {
+            max-width: 800px; margin: 24px auto 40px;
+            padding: clamp(24px, 5vw, 48px) clamp(20px, 4vw, 32px);
+            background: linear-gradient(165deg, rgba(20, 28, 45, 0.6) 0%, rgba(10, 14, 26, 0.8) 100%);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3), 0 0 60px rgba(0, 212, 255, 0.05);
+        }
+        .terms-page h1 { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 2px; margin-bottom: 8px; color: #fff; }
+        .terms-page .updated { color: rgba(0,255,255,0.7); font-size: 0.9rem; margin-bottom: 32px; }
+        .terms-page h2 { font-size: 1.2rem; margin-top: 28px; margin-bottom: 12px; color: rgba(0,255,255,0.95); }
+        .terms-page p, .terms-page li { margin-bottom: 12px; line-height: 1.6; color: rgba(255,255,255,0.95); }
+        .terms-page ul { margin-left: 24px; }
+        .terms-page a { color: #00ffff; }
+        .terms-page a:hover { color: #ffd700; }
+        .terms-back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; color: #00ffff; text-decoration: none; font-weight: 600; }
+        .terms-back:hover { color: #ffd700; }
+        @media (max-width: 480px) {
+            .terms-page { margin: 16px 12px 32px; padding: clamp(16px, 4vw, 24px) clamp(12px, 3vw, 20px); }
+            .terms-page h1 { font-size: 1.5rem; }
+            .terms-page h2 { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body class="home-page">
+    <div class="stars-bg" aria-hidden="true">
+        <span class="star" style="left:5%;top:12%;animation-delay:0s;"></span>
+        <span class="star" style="left:18%;top:8%;animation-delay:0.8s;"></span>
+        <span class="star" style="left:32%;top:25%;animation-delay:1.6s;"></span>
+        <span class="star" style="left:45%;top:5%;animation-delay:2.4s;"></span>
+        <span class="star" style="left:58%;top:18%;animation-delay:3.2s;"></span>
+        <span class="star" style="left:72%;top:30%;animation-delay:0.4s;"></span>
+        <span class="star" style="left:88%;top:15%;animation-delay:1.2s;"></span>
+        <span class="star" style="left:12%;top:45%;animation-delay:2s;"></span>
+        <span class="star" style="left:25%;top:55%;animation-delay:2.8s;"></span>
+        <span class="star" style="left:40%;top:70%;animation-delay:0.6s;"></span>
+        <span class="star" style="left:55%;top:48%;animation-delay:0.8s;"></span>
+        <span class="star" style="left:70%;top:62%;animation-delay:1.6s;"></span>
+        <span class="star" style="left:85%;top:75%;animation-delay:2.4s;"></span>
+        <span class="star" style="left:8%;top:82%;animation-delay:3.2s;"></span>
+        <span class="star" style="left:35%;top:90%;animation-delay:0.4s;"></span>
+        <span class="star" style="left:62%;top:85%;animation-delay:1.2s;"></span>
+        <span class="star" style="left:92%;top:42%;animation-delay:2s;"></span>
+        <span class="star" style="left:15%;top:35%;animation-delay:2.8s;"></span>
+        <span class="star" style="left:78%;top:12%;animation-delay:0.6s;"></span>
+        <span class="star" style="left:50%;top:38%;animation-delay:0.8s;"></span>
+        <span class="star" style="left:28%;top:68%;animation-delay:1.6s;"></span>
+        <span class="star" style="left:95%;top:58%;animation-delay:2.4s;"></span>
+        <span class="star" style="left:3%;top:60%;animation-delay:3.2s;"></span>
+        <span class="star" style="left:48%;top:22%;animation-delay:0.4s;"></span>
+    </div>
+    <div class="bg-grid"></div>
+    <div class="glow-orb glow-1"></div>
+    <div class="glow-orb glow-2"></div>
+    <div class="glow-orb glow-3"></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">EASY PLAY</a>
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <nav class="nav-dropdown" id="navDropdown" aria-hidden="true">
+                <a href="player-login.html"><i class="fa-solid fa-ticket"></i> Player Login</a>
+                <a href="register.html" class="btn-register"><i class="fa-solid fa-user-plus"></i> Create Account</a>
+                <a href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+                <a href="terms.html"><i class="fa-solid fa-file-lines"></i> Terms & Conditions</a>
+                <a href="privacy.html"><i class="fa-solid fa-shield-halved"></i> Privacy</a>
+                <a href="responsible-gambling.html"><i class="fa-solid fa-shield-heart"></i> Responsible Gambling</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="terms-page" style="position:relative;z-index:2;">
+        <h1>Terms and Conditions</h1>
+        <p class="updated">Last updated: February 17, 2025</p>
+
+        <p>Welcome to Easy Play. By accessing or using our sweepstakes platform, you agree to be bound by these Terms and Conditions. Please read them carefully.</p>
+
+        <h2>1. Definitions</h2>
+        <ul>
+            <li><strong>Platform</strong> means the Easy Play website and sweepstakes services.</li>
+            <li><strong>Participant</strong> means any person who creates an account and participates in sweepstakes.</li>
+            <li><strong>Credits</strong> means the virtual currency used on the Platform to participate in sweepstakes.</li>
+            <li><strong>Agent</strong> means an authorized distributor who facilitates credit purchases and redemptions.</li>
+            <li><strong>Sweepstakes</strong> means the promotional games offered on the Platform where participants may win credits.</li>
+        </ul>
+
+        <h2>2. Eligibility</h2>
+        <ul>
+            <li>You must be at least 18 years of age (or the age of majority in your jurisdiction) to participate.</li>
+            <li>You must be a resident of a jurisdiction where sweepstakes participation is legal.</li>
+            <li>Employees of Easy Play, its agents, and affiliates are not eligible to participate.</li>
+            <li>One account per person. Multiple accounts may result in account termination.</li>
+        </ul>
+
+        <h2>3. Account Registration</h2>
+        <ul>
+            <li>You must provide accurate, current, and complete information during registration.</li>
+            <li>You are responsible for maintaining the confidentiality of your account credentials.</li>
+            <li>The email provided at registration will be used for payouts and cannot be changed.</li>
+            <li>We reserve the right to suspend or terminate accounts that violate these terms.</li>
+        </ul>
+
+        <h2>4. Sweepstakes Participation</h2>
+        <ul>
+            <li>Participation is voluntary. No purchase is required to create an account.</li>
+            <li>Credits are used to participate in sweepstakes. Credits have no cash value outside the Platform.</li>
+            <li>All sweepstakes are games of chance. Outcomes are determined by certified random systems.</li>
+            <li>We do not guarantee any specific results or winnings.</li>
+        </ul>
+
+        <h2>5. Credits and Redemptions</h2>
+        <ul>
+            <li>Credits may be obtained through your designated Agent.</li>
+            <li>Redemption requests must be submitted through your Agent.</li>
+            <li>Payouts will be processed to the email address on file.</li>
+            <li>We reserve the right to verify identity before processing redemptions.</li>
+            <li>Minimum redemption amounts may apply.</li>
+        </ul>
+
+        <h2>6. Prohibited Conduct</h2>
+        <ul>
+            <li>You may not use the Platform for any illegal purpose.</li>
+            <li>You may not attempt to manipulate, cheat, or exploit the sweepstakes.</li>
+            <li>You may not share accounts or transfer credits between accounts.</li>
+            <li>You may not use automated systems, bots, or scripts to access the Platform.</li>
+            <li>You may not harass, abuse, or harm other participants or our staff.</li>
+        </ul>
+
+        <h2>7. Intellectual Property</h2>
+        <p>All content, logos, and materials on the Platform are owned by Easy Play or its licensors. You may not copy, modify, or distribute any content without prior written permission.</p>
+
+        <h2>8. Privacy</h2>
+        <p>Your use of the Platform is also governed by our <a href="privacy.html">Privacy Policy</a>. We collect and process personal data in accordance with applicable laws and our Privacy Policy.</p>
+
+        <h2>8a. Responsible Gambling</h2>
+        <p>We are committed to responsible play. Please see our <a href="responsible-gambling.html">Responsible Gambling</a> page for information on limits, self-exclusion, and support resources.</p>
+
+        <h2>9. Limitation of Liability</h2>
+        <ul>
+            <li>The Platform is provided "as is." We do not warrant uninterrupted or error-free access.</li>
+            <li>To the maximum extent permitted by law, we are not liable for any indirect, incidental, or consequential damages.</li>
+            <li>Our total liability shall not exceed the amount of credits in your account at the time of the claim.</li>
+        </ul>
+
+        <h2>10. Termination</h2>
+        <ul>
+            <li>You may close your account at any time by contacting your Agent.</li>
+            <li>We may suspend or terminate your account for violation of these terms.</li>
+            <li>Upon termination, credits may be forfeited unless otherwise required by law.</li>
+        </ul>
+
+        <h2>11. Changes to Terms</h2>
+        <p>We may update these Terms from time to time. Continued use of the Platform after changes constitutes acceptance. We will notify users of material changes via email or Platform notice.</p>
+
+        <h2>12. Governing Law</h2>
+        <p>These Terms are governed by the laws of the jurisdiction in which Easy Play operates. Any disputes shall be resolved in the applicable courts.</p>
+
+        <h2>13. Contact</h2>
+        <p>For questions about these Terms, contact your Agent or use the support channels on the Platform.</p>
+
+        <p style="margin-top: 40px;"><a href="index.html" class="terms-back"><i class="fa-solid fa-arrow-left"></i> Back to Home</a></p>
+    </main>
+
+    <script>
+    (function() {
+        var t = document.getElementById('navToggle');
+        var d = document.getElementById('navDropdown');
+        if (t && d) {
+            t.onclick = function() {
+                var open = d.getAttribute('aria-hidden') === 'false';
+                d.setAttribute('aria-hidden', open ? 'true' : 'false');
+                t.setAttribute('aria-expanded', open ? 'false' : 'true');
+            };
+            document.addEventListener('click', function(e) {
+                if (!t.contains(e.target) && !d.contains(e.target)) {
+                    d.setAttribute('aria-hidden', 'true');
+                    t.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+    })();
+    </script>
+</body>
+</html>

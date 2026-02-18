@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Jackpot Fire Kirin — Easy Play</title>
+    <link rel="stylesheet" href="css/vault.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        html, body { overflow-x: hidden; font-family: 'Outfit', 'DM Sans', sans-serif; background: linear-gradient(165deg, #0f1620 0%, #0f2744 35%, #0a0f18 100%); color: #f5f0e0; min-height: 100vh; }
+        .game-detail-page { min-height: 100vh; width: 100%; max-width: 100%; padding: clamp(12px, 3vw, 24px); padding-left: max(clamp(12px, 3vw, 24px), env(safe-area-inset-left)); padding-right: max(clamp(12px, 3vw, 24px), env(safe-area-inset-right)); box-sizing: border-box; position: relative; z-index: 2; }
+        .game-detail-back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; color: #f5e6a8; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+        .game-detail-back:hover { color: #ffed4a; }
+        .game-detail-layout { display: grid; grid-template-columns: 1fr 1.8fr; gap: clamp(16px, 3vw, 32px); max-width: 1200px; margin: 0 auto; align-items: start; }
+        @media (max-width: 900px) { .game-detail-layout { grid-template-columns: 1fr; gap: 20px; } }
+        .game-info-card { background: linear-gradient(145deg, rgba(25, 25, 40, 0.98), rgba(15, 15, 25, 0.98)); border: 1px solid rgba(232, 197, 71, 0.35); border-radius: 16px; padding: clamp(16px, 3vw, 28px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); overflow: hidden; }
+        .game-info-card img { width: 100%; height: auto; object-fit: contain; border-radius: 12px; display: block; margin-bottom: 16px; background: rgba(0,0,0,0.15); }
+        .game-info-card h1 { font-size: clamp(1.2rem, 2.8vw, 1.75rem); color: #fff; margin-bottom: 12px; font-weight: 700; }
+        .game-info-card p { color: rgba(255, 252, 245, 0.95); line-height: 1.6; font-size: clamp(0.9rem, 2vw, 1rem); }
+        .game-play-card { background: linear-gradient(145deg, rgba(25, 25, 40, 0.98), rgba(15, 15, 25, 0.98)); border: 1px solid rgba(232, 197, 71, 0.35); border-radius: 16px; padding: clamp(20px, 4vw, 32px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .btn-play-real { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 280px; padding: 12px 24px; min-height: 44px; font-size: 0.9rem; font-weight: 700; background: linear-gradient(135deg, #e53935 0%, #c62828 50%, #b71c1c 100%); color: #fff; border: none; border-radius: 10px; text-decoration: none; transition: all 0.3s; box-shadow: 0 4px 20px rgba(229, 57, 53, 0.4); text-transform: uppercase; letter-spacing: 1px; }
+        .btn-play-real:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(229, 57, 53, 0.5); }
+        .btn-play-practice { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 280px; padding: 12px 24px; min-height: 44px; font-size: 0.9rem; font-weight: 700; background: transparent; color: #e8c547; border: 2px solid rgba(232, 197, 71, 0.7); border-radius: 10px; text-decoration: none; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-play-practice:hover { background: rgba(232, 197, 71, 0.15); border-color: #e8c547; transform: translateY(-2px); }
+        .game-play-card .hint { color: rgba(255, 250, 240, 0.7); font-size: 0.85rem; margin-top: 4px; text-align: center; padding: 0 8px; }
+        .bg-grid { position: fixed; inset: 0; background-image: linear-gradient(rgba(30,58,95,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(30,58,95,0.12) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div class="stars-bg" aria-hidden="true">
+        <span class="star" style="left:5%;top:12%;animation-delay:0s;"></span>
+        <span class="star" style="left:18%;top:8%;animation-delay:0.8s;"></span>
+        <span class="star" style="left:32%;top:25%;animation-delay:1.6s;"></span>
+        <span class="star" style="left:45%;top:5%;animation-delay:2.4s;"></span>
+        <span class="star" style="left:58%;top:18%;animation-delay:3.2s;"></span>
+        <span class="star" style="left:72%;top:30%;animation-delay:0.4s;"></span>
+        <span class="star" style="left:88%;top:15%;animation-delay:1.2s;"></span>
+        <span class="star" style="left:12%;top:45%;animation-delay:2s;"></span>
+        <span class="star" style="left:25%;top:55%;animation-delay:2.8s;"></span>
+        <span class="star" style="left:40%;top:70%;animation-delay:0.6s;"></span>
+    </div>
+    <div class="bg-grid"></div>
+
+    <main class="game-detail-page">
+        <a href="player-dashboard.html" class="game-detail-back" onclick="if (window.history.length > 1) { event.preventDefault(); history.back(); }"><i class="fa-solid fa-arrow-left"></i> Back to Games</a>
+
+        <div class="game-detail-layout">
+            <div class="game-info-card">
+                <img src="assets/games/Jackpot Fire Kirin.png" alt="Jackpot Fire Kirin" onerror="this.src='https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&h=300&fit=crop'">
+                <h1 id="gameName">Jackpot Fire Kirin</h1>
+                <p id="gameDesc">Light up the reels with Jackpot Fire Kirin! High-energy sweepstakes action with explosive wins and thrilling bonuses. Spin to win big in this fan favorite.</p>
+            </div>
+
+            <div class="game-play-card">
+                <a href="player-dashboard.html" class="btn-play-practice">
+                    <i class="fa-solid fa-flask"></i> Practice
+                </a>
+                <a href="player-dashboard.html" class="btn-play-real">
+                    <i class="fa-solid fa-coins"></i> Real Play
+                </a>
+                <p class="hint">Real Play uses your credits. Practice is free demo mode with no stakes.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            var gameId = parseInt(params.get('game_id') || '1', 10);
+            var games = {
+                1: { name: 'Jackpot Fire Kirin', desc: 'Light up the reels with Jackpot Fire Kirin! High-energy sweepstakes action with explosive wins and thrilling bonuses. Spin to win big in this fan favorite.', img: 'Jackpot Fire Kirin.png' },
+                2: { name: 'Orion Stars', desc: 'Reach for the stars with Orion Stars. Stellar graphics and exciting gameplay await. Multiple ways to win with multipliers and bonus rounds.', img: 'Orion Stars.png' },
+                3: { name: 'Game Vault', desc: 'Unlock the vault and discover premium sweepstakes action. Classic favorites meet modern features for an unforgettable experience.', img: 'Game Vault.jpg' },
+                4: { name: 'Golden Dragon', desc: 'Channel the power of the Golden Dragon. Ancient luck meets modern sweepstakes in this high-paying adventure.', img: 'Golden Dragon.png' },
+                5: { name: 'Golden Treasure', desc: 'Hunt for Golden Treasure across the reels. Rich rewards and exciting bonus features in every spin.', img: 'Golden Treasure.png' },
+                6: { name: 'Juwa Online', desc: 'Juwa Online brings fast-paced sweepstakes action. Quick spins, big wins, and non-stop excitement.', img: 'Juwa Online.png' },
+                7: { name: 'Panda Master', desc: 'Master the reels with Panda Master. Cute characters and serious payouts in this popular sweepstakes game.', img: 'Panda Master.png' },
+                8: { name: 'River Sweeps', desc: 'Go with the flow on River Sweeps. Smooth gameplay and flowing wins in this refreshing sweepstakes experience.', img: 'River Sweeps.png' },
+                9: { name: 'Ultra Panda', desc: 'Ultra Panda delivers ultra fun. Stacked with features and bonus rounds for maximum entertainment.', img: 'Ultra Panda.png' },
+                10: { name: 'Blue Dragons', desc: 'Ride with the Blue Dragons. Mythical creatures guard massive wins in this epic sweepstakes slot.', img: 'Blue Dragons.png' },
+                11: { name: 'E Game', desc: 'E Game brings electrifying sweepstakes action. Fast spins and exciting features keep the energy high.', img: 'E Game.png' },
+                12: { name: 'Glamour Join Online', desc: 'Join the glamour with this stylish sweepstakes game. Elegant design meets exciting gameplay.', img: 'Glamour Join Online.png' },
+                13: { name: 'Milky Way', desc: 'Explore the Milky Way and discover cosmic wins. Space-themed sweepstakes with out-of-this-world payouts.', img: 'Milky Way.png' },
+                14: { name: 'Vblink', desc: 'Vblink offers blink-and-you-miss-it excitement. Quick, thrilling sweepstakes action for players on the go.', img: 'Vblink.png' }
+            };
+            var g = games[gameId] || games[1];
+            document.title = g.name + ' — Easy Play';
+            var nameEl = document.getElementById('gameName');
+            var descEl = document.getElementById('gameDesc');
+            var imgEl = document.querySelector('.game-info-card img');
+            if (nameEl) nameEl.textContent = g.name;
+            if (descEl) descEl.textContent = g.desc;
+            if (imgEl) { imgEl.src = 'assets/games/' + g.img; imgEl.alt = g.name; }
+        })();
+    </script>
+</body>
+</html>
